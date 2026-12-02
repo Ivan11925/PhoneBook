@@ -1,6 +1,6 @@
 {
-  "name": "phonebookredux",
-  "homepage": "https://ivan11925.github.io/s6-hm-29",
+  "name": "phonebook",
+  "homepage": "https://ivan11925.github.io/phonebook",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
