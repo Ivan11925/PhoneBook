@@ -1,28 +1,13 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { legacy_createStore as createStore, combineReducers } from "redux";
+import { devToolsEnhancer } from "@redux-devtools/extension";
 import { contactReducer } from "./contactsSlice";
 import { filterReducer } from "./filterSlice";
-import {
-  persistStore,
-  FLUSH,
-  REHYDRATE,
-  PAUSE,
-  PERSIST,
-  PURGE,
-  REGISTER,
-} from "redux-persist";
 
-export const store = configureStore({
-  reducer: {
-    contacts: contactReducer,
-    filter: filterReducer,
-  },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      serializableCheck: {
-        // Ignore these action types
-        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      },
-    }),
+const rootReducer = combineReducers({
+  contacts: contactReducer,
+  filter: filterReducer,
 });
 
-export const persistor = persistStore(store);
+const enhancer = devToolsEnhancer();
+
+export const store = createStore(rootReducer, enhancer);

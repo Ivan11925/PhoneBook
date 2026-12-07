@@ -1,26 +1,22 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { persistReducer } from "redux-persist";
-import storage from "redux-persist/es/storage";
+const SET_FILTER = "filter/setFilter";
 
-const filterSlice = createSlice({
-  name: "filter",
-  initialState: { value: "" },
-
-  reducers: {
-    setFilter(state, action) {
-      state.value = action.payload;
-    },
-  },
+export const setFilter = (value) => ({
+  type: SET_FILTER,
+  payload: value,
 });
 
-const persistConfig = {
-  key: "filter",
-  storage,
-  whitelist: ["value"],
+const initialState = { value: "" };
+
+export const filterReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case SET_FILTER:
+      return {
+        ...state,
+        value: action.payload,
+      };
+    default:
+      return state;
+  }
 };
-
-export const { setFilter } = filterSlice.actions;
-
-export const filterReducer = persistReducer(persistConfig, filterSlice.reducer);
 
 export const getFilter = (state) => state.filter.value;

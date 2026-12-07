@@ -1,46 +1,39 @@
-import { createSlice } from "@reduxjs/toolkit";
 import { nanoid } from "nanoid";
-import { persistReducer } from "redux-persist";
-import storage from "redux-persist/es/storage";
 
- const contactsSlice = createSlice({
-  name: "contacts",
-  initialState: { items: [] },
+const ADD_CONTACT = "contacts/addContact";
+const REMOVE_CONTACT = "contacts/removeContact";
 
-  reducers: {
-    addContact: {
-      prepare(name, number) {
-        return {
-          payload: {
-            id: nanoid(),
-            name,
-            number,
-          },
-        };
-      },
-      reducer(state, action) {
-        state.items.push(action.payload);
-      },
-    },
-    removeContact(state, action) {
-      state.items = state.items.filter(
-        (contact) => contact.id !== action.payload,
-      );
-    },
+export const addContact = (name, number) => ({
+  type: ADD_CONTACT,
+  payload: {
+    id: nanoid(),
+    name,
+    number,
   },
 });
 
-const persistConfig = {
-  key: "contacts",
-  storage,
-  whitelist: ["items"],
+export const removeContact = (contactId) => ({
+  type: REMOVE_CONTACT,
+  payload: contactId,
+});
+
+const initialState = { items: [] };
+
+export const contactReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case ADD_CONTACT:
+      return {
+        ...state,
+        items: [...state.items, action.payload],
+      };
+    case REMOVE_CONTACT:
+      return {
+        ...state,
+        items: state.items.filter((contact) => contact.id !== action.payload),
+      };
+    default:
+      return state;
+  }
 };
-
-export const { addContact, removeContact } = contactsSlice.actions;
-
-export const contactReducer = persistReducer(
-  persistConfig,
-  contactsSlice.reducer,
-);
 
 export const getContacts = (state) => state.contacts.items;
