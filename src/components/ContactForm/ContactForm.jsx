@@ -1,13 +1,15 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Form, Label } from "./ContactForm.styled";
-import { useDispatch } from "react-redux";
-import { addContact } from "../../redux/contactsSlice";
+import { addContact } from "../../redux/operations";
+import { getContacts } from "../../redux/contactsSlice";
 
 function ContactForm() {
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
 
   const dispatch = useDispatch();
+  const contacts = useSelector(getContacts);
 
   const handleChange = (e) => {
     const { name, value } = e.currentTarget;
@@ -26,7 +28,16 @@ function ContactForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    dispatch(addContact(name, number));
+    const isExist = contacts.some(
+      (contact) => contact.name.toLowerCase() === name.toLowerCase(),
+    );
+
+    if (isExist) {
+      alert(`${name} is already in contacts.`);
+      return;
+    }
+
+    dispatch(addContact({ name, number }));
     setName("");
     setNumber("");
   };

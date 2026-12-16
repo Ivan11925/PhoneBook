@@ -1,22 +1,17 @@
-const SET_FILTER = "filter/setFilter";
+import { createSlice } from "@reduxjs/toolkit";
 
-export const setFilter = (value) => ({
-  type: SET_FILTER,
-  payload: value,
+const filterSlice = createSlice({
+  name: "filter",
+  initialState: "",
+  reducers: {
+    setFilter(state, action) {
+      return action.payload;
+    },
+  },
 });
 
-const initialState = { value: "" };
+export const { setFilter } = filterSlice.actions;
+export const filterReducer = filterSlice.reducer;
 
-export const filterReducer = (state = initialState, action) => {
-  switch (action.type) {
-    case SET_FILTER:
-      return {
-        ...state,
-        value: action.payload,
-      };
-    default:
-      return state;
-  }
-};
-
-export const getFilter = (state) => state.filter.value;
+// Селектор
+export const getFilter = (state) => state.filter;
