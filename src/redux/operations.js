@@ -1,7 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-axios.defaults.baseURL = "https://<YOUR_PROJECT_ID>.mockapi.io";
+axios.defaults.baseURL =
+  "https://6b106787c997849d0c51c447.mockapi.io/:endpoint";
 
 export const fetchContacts = createAsyncThunk(
   "contacts/fetchAll",
